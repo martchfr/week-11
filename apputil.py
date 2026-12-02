@@ -24,11 +24,11 @@ def kmeans_diamonds(n, k):
 
     return centroids, labels
 
-def kmeans_timer(n = 1000, k = 5, n_iters = 5):
+def kmeans_timer(n = 1000, k = 5, n_iter = 5):
 
     runtime = []
 
-    for row in range(n_iters):
+    for row in range(n_iter):
 
         start = time()
 
