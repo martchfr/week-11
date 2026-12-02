@@ -1,6 +1,7 @@
 import numpy as np
 import seaborn as sns
 from sklearn.cluster import KMeans
+from time import time
 
 # Define kmeans function and return the cluster centers and labels
 def kmeans(X, k):
@@ -22,3 +23,19 @@ def kmeans_diamonds(n, k):
     centroids, labels = kmeans(df, k)
 
     return centroids, labels
+
+def kmeans_timer(n = 1000, k = 5, n_iters = 5):
+
+    runtime = []
+
+    for row in range(n_iters):
+
+        start = time()
+
+        centroids, labels = kmeans_diamonds(n, k)
+
+        t = time() - start
+
+        runtime.append(t)
+
+    return (sum(runtime) / len(runtime))
